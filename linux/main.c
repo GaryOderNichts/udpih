@@ -2,6 +2,14 @@
 #include <linux/module.h>
 #include <linux/kernel.h>
 #include <linux/init.h>
+#include <linux/init.h>
+#include <linux/version.h>
+
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 15, 0)
+#include <linux/timer.h>
+#define  del_timer(my_timer) timer_delete(my_timer)
+#endif
+
 
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("GaryOderNichts");
